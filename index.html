@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SHIHCHEN HUANG — THE MEDIEVAL ZINE</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* 物理材質融合：讓墨跡吃進紙張纖維 */
+        #defaultCanvas0 {
+            mix-blend-mode: multiply;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 999;
+            pointer-events: none;
+        }
+
+        /* 側邊垂直工具列 (右側置中) */
+        .material-palette {
+            position: fixed;
+            right: 30px;          /* 釘在螢幕右側 */
+            top: 50%;             /* 垂直置中 */
+            transform: translateY(-50%); 
+            z-index: 10000;
+            display: flex;
+            flex-direction: column; /* 改為垂直排列 */
+            gap: 20px;
+            background: rgba(240, 238, 235, 0.65); 
+            padding: 24px 12px;     /* 調整內距讓它變成直向的膠囊形狀 */
+            border-radius: 50px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .material-btn {
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s cubic-bezier(0.25, 1, 0.3, 1);
+            opacity: 0.4;
+        }
+
+        .material-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: #1a1a1a;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* 垂直狀態下的懸停特效 (改為向左微微浮動與放大) */
+        .material-btn:hover {
+            transform: translateX(-3px) scale(1.1);
+            opacity: 0.8;
+            background: rgba(255,255,255,0.5);
+        }
+
+        .material-btn.active {
+            opacity: 1;
+            background: #1a1a1a;
+            transform: translateX(-3px) scale(1.1);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .material-btn.active svg {
+            stroke: #f4f1ea;
+        }
+        
+        .material-btn.trash:hover {
+            background: #d9453b;
+            opacity: 1;
+        }
+        .material-btn.trash:hover svg {
+            stroke: #fff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="book-scene">
+        <div class="book" id="zine-book">
+            
+            <div class="leaf">
+                <div class="page front"><img src="image/cover.jpg" class="base-img" alt="封面"></div>
+                <div class="page back"></div>
+            </div>
+
+            <div class="leaf">
+                <div class="page front"><img src="image/page1.jpg" class="base-img" alt="Page 1"></div>
+                <div class="page back">
+                    <img src="image/page2.jpg" class="base-img" alt="Page 2">
+                    <div class="tracing-wrapper bound-left">
+                        <div class="tracing-texture"></div>
+                        <img src="image/page3.png" class="tracing-img" alt="Page 3">
+                        <div class="tracing-gloss"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="leaf">
+                <div class="page front">
+                    <img src="image/page5.jpg" class="base-img" alt="Page 5">
+                    <div class="tracing-wrapper bound-right">
+                        <div class="tracing-texture"></div>
+                        <img src="image/page4.png" class="tracing-img" alt="Page 4">
+                        <div class="tracing-gloss"></div>
+                    </div>
+                </div>
+                <div class="page back"><img src="image/page6.jpg" class="base-img" alt="Page 6"></div>
+            </div>
+
+            <div class="leaf">
+                <div class="page front"><img src="image/page7.jpg" class="base-img" alt="Page 7"></div>
+                <div class="page back"><img src="image/page8.jpg" class="base-img" alt="Page 8"></div>
+            </div>
+
+            <div class="leaf">
+                <div class="page front"><img src="image/page9.jpg" class="base-img" alt="Page 9"></div>
+                <div class="page back"><img src="image/page10.jpg" class="base-img" alt="Page 10"></div>
+            </div>
+
+            <div class="leaf">
+                <div class="page front"><img src="image/page11.jpg" class="base-img" alt="Page 11"></div>
+                <div class="page back"><img src="image/page12.jpg" class="base-img" alt="Page 12"></div>
+            </div>
+
+            <div class="leaf">
+                <div class="page front"><img src="image/page13.jpg" class="base-img" alt="Page 13"></div>
+                <div class="page back"><img src="image/page14.jpg" class="base-img" alt="Page 14"></div>
+            </div>
+
+            <div class="leaf">
+                <div class="page front"><img src="image/page15.jpg" class="base-img" alt="Page 15"></div>
+                <div class="page back"><img src="image/page16.jpg" class="base-img" alt="Page 16"></div>
+            </div>
+
+            <div class="leaf">
+                <div class="page front"><img src="image/page17.jpg" class="base-img" alt="Page 17"></div>
+                <div class="page back"><img src="image/page18.jpg" class="base-img" alt="Page 18"></div>
+            </div>
+
+            <div class="leaf">
+                <div class="page front"><img src="image/page19.jpg" class="base-img" alt="Page 19"></div>
+                <div class="page back"><img src="image/page20.jpg" class="base-img" alt="Page 20"></div>
+            </div>
+
+            <div class="leaf">
+                <div class="page front"><img src="image/page21.jpg" class="base-img" alt="Page 21"></div>
+                <div class="page back"><img src="image/page22.jpg" class="base-img" alt="Page 22"></div>
+            </div>
+
+            <div class="leaf">
+                <div class="page front"><img src="image/page23.jpg" class="base-img" alt="Page 23"></div>
+                <div class="page back"><img src="image/page24.jpg" class="base-img" alt="Page 24"></div>
+            </div>
+
+            <div class="leaf">
+                <div class="page front"><img src="image/page25.jpg" class="base-img" alt="Page 25"></div>
+                <div class="page back"><img src="image/page26.jpg" class="base-img" alt="Page 26"></div>
+            </div>
+
+            <div class="leaf">
+                <div class="page front"></div>
+                <div class="page back"><img src="image/backcover.jpg" class="base-img" alt="封底"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="material-palette">
+        <div id="tool-none" class="material-btn" onclick="setZineTool('none')" title="翻閱模式">
+            <svg viewBox="0 0 24 24"><path d="M18 8a2 2 0 1 0-4 0v5.6L12.5 12a2.3 2.3 0 0 0-3.3 0 2.4 2.4 0 0 0 0 3.4l5.3 5.3c.8.8 2 1.3 3.2 1.3H19a4 4 0 0 0 4-4v-7a2 2 0 1 0-4 0v2"/></svg>
+        </div>
+        <div id="tool-pen" class="material-btn active" onclick="setZineTool('pen')" title="碳粉筆">
+            <svg viewBox="0 0 24 24"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+        </div>
+        <div id="tool-eraser" class="material-btn" onclick="setZineTool('eraser')" title="橡皮擦">
+            <svg viewBox="0 0 24 24"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>
+        </div>
+        <div class="material-btn trash" onclick="clearCanvas()" title="撕除重置">
+            <svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+        let isDrawing = false;
+        let currentTool = 'pen'; 
+
+        let p5Canvas = new p5((p) => {
+            p.setup = () => {
+                let cnv = p.createCanvas(p.windowWidth, p.windowHeight);
+                cnv.position(0, 0);
+                cnv.style('pointer-events', 'auto'); 
+                p.clear();
+            };
+
+            p.draw = () => {
+                if (p.mouseIsPressed && currentTool !== 'none') {
+                    if (currentTool === 'pen') {
+                        p.noStroke();
+                        p.fill(20, 20, 20, 140); 
+                        
+                        let speed = p.dist(p.pmouseX, p.pmouseY, p.mouseX, p.mouseY);
+                        let particleCount = p.map(speed, 0, 50, 15, 3); 
+                        
+                        for (let step = 0; step <= 1; step += 0.1) {
+                            let x = p.lerp(p.pmouseX, p.mouseX, step);
+                            let y = p.lerp(p.pmouseY, p.mouseY, step);
+                            
+                            for (let i = 0; i < particleCount; i++) {
+                                let offset = p.randomGaussian(0, 1.8);
+                                let pSize = p.random(0.5, 2.5);
+                                p.ellipse(x + offset, y + p.randomGaussian(0, 1.8), pSize, pSize);
+                            }
+                        }
+                    } else if (currentTool === 'eraser') {
+                        p.strokeWeight(40); 
+                        p.stroke(0);
+                        p.drawingContext.globalCompositeOperation = 'destination-out';
+                        p.line(p.pmouseX, p.pmouseY, p.mouseX, p.mouseY);
+                        p.drawingContext.globalCompositeOperation = 'source-over';
+                    }
+                }
+            };
+
+            window.clearCanvas = () => {
+                p.clear();
+            };
+
+            window.setZineTool = (tool) => {
+                currentTool = tool;
+                let cnv = p.select('canvas');
+                
+                if (tool === 'none') {
+                    cnv.style('pointer-events', 'none'); 
+                    document.body.style.cursor = 'default';
+                } else {
+                    cnv.style('pointer-events', 'auto'); 
+                    if (tool === 'pen') {
+                        document.body.style.cursor = 'crosshair';
+                    } else if (tool === 'eraser') {
+                        document.body.style.cursor = 'cell';
+                    }
+                }
+                
+                document.querySelectorAll('.material-btn').forEach(btn => btn.classList.remove('active'));
+                let activeBtn = document.getElementById(`tool-${tool}`);
+                if (activeBtn) activeBtn.classList.add('active');
+            };
+        });
+
+        window.addEventListener('resize', () => {
+            if(p5Canvas) p5Canvas.resizeCanvas(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>
